@@ -45,7 +45,7 @@ end
 
 -- Appearance options and their defaults. accent has none: nil uses the skin's own. The host's saved table
 -- (host.options()) holds only the ones that were changed.
-UI.DEFAULTS = { skin = host.skin and host.skin.key or "dark", font = UI.GAME_FONT, fontSize = 12, opacity = 0.96,
+UI.DEFAULTS = { skin = host.defaultSkin or host.skin and host.skin.key or "dark", font = UI.GAME_FONT, fontSize = 12, opacity = 0.96,
     scale = 1, locked = false }
 
 function UI.Opt(key)
@@ -98,7 +98,8 @@ UI.skins = {
     },
 }
 
--- The host's own skin (host.skin = { key, name, accent, window, panel, button }) is listed first and is the default.
+-- The host's own skin (host.skin = { key, name, accent, window, panel, button }) is listed first and is the default,
+-- unless host.defaultSkin names another skin.
 if host.skin then
     UI.skins[host.skin.key] = host.skin
     table.insert(UI.skinOrder, 1, host.skin.key)

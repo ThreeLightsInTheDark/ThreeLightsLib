@@ -60,6 +60,8 @@ ns.LibHost = {
 ```
 
 `skin` is optional: the addon's own skin, listed first and used by default. Without it the default is Modern Dark.
+`defaultSkin` is optional too: the key of the skin a new install starts with (`"dark"`, `"blackout"`, `"classic"`,
+`"minimal"` or the addon's own), when that shouldn't be the addon's own skin.
 
 Other optional fields:
 
