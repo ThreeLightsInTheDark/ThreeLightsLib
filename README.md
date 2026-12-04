@@ -7,7 +7,8 @@ Shared code for ThreeLights' WoW: Forever addons, so the same UI and tooling isn
 - `tools/check.py`, `tools/package.py`, `deploy.sh`: the offline checker, the release packager and the deploy script.
 - `tools/gen_items.py`, `tools/wago.py`: the generator for the addon's item list (for `UI:ItemSuggest`), from the
   Forever client's own tables on wago.tools.
-- `sync.sh`: copies all of the above into an addon.
+- `sync.sh`: copies all of the above into an addon. `sync.sh --tools-only` copies just the checker, the packager, the
+  downloader and the deploy script, for an addon that doesn't use the UI library.
 
 ## How it's shared
 
@@ -69,7 +70,7 @@ Other optional fields:
 |---|---|
 | `textWraps` | `true`: texts wrap unless told not to (the game's default). Otherwise every `UI:Text` stays on one line. |
 | `print` | `function(msg)`: prints the library's messages (a key taken from another action) in the addon's style. |
-| `optionsWidth` | The options window's width (760). |
+| `optionsWidth` | The options window's width (774). |
 | `resetAll` | `function()`: puts every option back. The button under the page list becomes "Reset All Options". |
 | `lockLabel`, `applyLock`, `scaleTip` | The lock check's label, a function run when it changes, and the scale slider's tooltip. |
 
