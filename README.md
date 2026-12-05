@@ -61,8 +61,8 @@ ns.LibHost = {
 ```
 
 `skin` is optional: the addon's own skin, listed first and used by default. Without it the default is Modern Dark.
-`defaultSkin` is optional too: the key of the skin a new install starts with (`"dark"`, `"blackout"`, `"classic"`,
-`"minimal"` or the addon's own), when that shouldn't be the addon's own skin.
+`defaultSkin` is optional too: the key of the skin a new install starts with (`"dark"`, `"blackout"`, `"forever"`,
+`"classic"`, `"minimal"` or the addon's own), when that shouldn't be the addon's own skin.
 
 Other optional fields:
 
@@ -78,19 +78,24 @@ Other optional fields:
 
 | File | Provides |
 |---|---|
-| `Skin.lua` | `UI:Skin`, `UI:Reskin`, `UI:Layer`, `UI:Text`, `UI:Font`, `UI.Opt`/`UI.SetOpt`, `UI:GetAccent`, `UI:AccentCode`, `UI.colors`, `UI.Color`, `UI:ApplySkin`, `UI:OnSkinChanged`, `UI:OnFontsChanged`, `UI:WindowEdge`, `UI:EUIWidget`, `UI.TrimIcon`, `UI.WHITE` |
+| `Skin.lua` | `UI:Skin`, `UI:Reskin`, `UI:SetLook`, `UI:Layer`, `UI:Text`, `UI:Font`, `UI.Opt`/`UI.SetOpt`, `UI:GetAccent`, `UI:AccentCode`, `UI.colors`, `UI.Color`, `UI:ApplySkin`, `UI:OnSkinChanged`, `UI:OnFontsChanged`, `UI:WindowEdge`, `UI:TitleGlow`, `UI:SkinBar`, `UI:CheckBox`, `UI:SkinInput`, `UI:AddRefit`, `UI:UsesGameArt`, `UI:ThemeLocked`, `UI.TrimIcon`, `UI.WHITE`, and `UI.AddPainter` for a skin that draws frames itself |
+| `SkinEllesmere.lua` | The EllesmereUI skin; `UI.eui`, its skinning facade |
+| `SkinForever.lua` | The Forever skin, in the game's own art: `UI:SetPortrait`, `UI:WindowChrome`, `UI:TabBox`, `UI:GroupBar`, `UI:ArtMetrics`, `UI.AtlasSize` |
 | `Scrollbar.lua` | `UI:AttachScrollbar`, `UI:RowScrollbar`, `UI.BAR_GUTTER` |
-| `Controls.lua` | `UI:Heading`, `UI:Tooltip`, `UI.TooltipAtCursor`, `UI:Button`, `UI.TextCutOff`, `UI:Check`, `UI:Edit`, `UI:AddPlaceholder`, `UI:AddClearButton`, `UI:Stepper`, `UI:MoneyInput`, `UI:Multiline` |
+| `Controls.lua` | `UI:Heading`, `UI:Tooltip`, `UI.TooltipAtCursor`, `UI:Button`, `UI.TextCutOff`, `UI:TitleBar`, `UI:Tabs`, `UI:Check`, `UI:Edit`, `UI:AddPlaceholder`, `UI:AddClearButton`, `UI:AddSearchIcon`, `UI:Stepper`, `UI:MoneyInput`, `UI:Multiline` |
 | `Menu.lua` | `UI:OpenMenu`, `UI:CloseMenu`, `UI:Dropdown`, `UI.MENU_MIN_W` |
 | `List.lua` | `UI:List` |
 | `Suggest.lua` | `UI:Suggest` |
 | `Completion.lua` | `UI:AttachCompletion` |
 | `ItemSuggest.lua` | `UI:ItemSuggest`, searching the addon's item list (below) |
 | `Drag.lua` | `UI:DragSource`, `UI:DropTarget`, `UI:Dragging` |
+| `ItemSlot.lua` | `UI:ItemSlot`, an item icon that takes an item dropped on it from the bags |
 | `Dialog.lua` | `UI:Confirm`, `UI:Prompt` |
 | `Form.lua` | `UI:FormWindow`, `UI:Form` |
 | `KeyBinding.lua` | `UI.BindKey`, `UI.UnbindKey`, `UI.KeyWithModifiers`, `UI.MODIFIER_KEYS`, `UI.MOUSE_KEYS` |
+| `Version.lua` | `ns.Version`: the notice that a newer version of the addon is out, heard from other players (`version` in the host table) |
 | `Options.lua` | `ns.Options`: `O:AddPage`, `O:AddAppearancePages`, `O:Open`, `O:Toggle`, and the page controls (`O.Section`, `O.Slider`, `O.Check`, `O.DropList`, `O.KeyBind`, ...) |
+| `Launcher.lua` | `UI:Launcher`, quick buttons: a movable bar per button group, counts, key bindings and bind mode; `O.AddLauncherPages` for its options |
 
 Each file's header comment describes its functions.
 
